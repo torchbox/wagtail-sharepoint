@@ -17,8 +17,8 @@ permissions:
   contents: read # to fetch code (actions/checkout)
 
 jobs:
-  name: Verify actions lockfile
   verify:
+    name: Verify actions lockfile
     runs-on: ubuntu-slim
     env:
       GH_TOKEN: ${{ github.token }}
