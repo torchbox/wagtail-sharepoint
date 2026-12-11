@@ -20,10 +20,8 @@ PK_IN_FILTERS: set[str] = {"pk__in", "id__in"}
 VALID_FILTERS: set[str] = PK_FILTERS | PK_IN_FILTERS | {"q", "site"}
 
 
-class SharepointBaseQuerySet(Queryish):
-    model: "VirtualModel | None" = (
-        None  # note; VirtualObject sets this via VirtualModelMetaclass
-    )
+class SharepointBaseQuerySet[M: "VirtualModel"](Queryish):
+    model: M | None = None  # note; VirtualObject sets this via VirtualModelMetaclass
     max_page_size = 20
 
     @cached_property
@@ -98,7 +96,7 @@ class SharepointBaseQuerySet(Queryish):
         if (site := match_site(sites, item.get("webUrl"))) is None:
             return None
 
-        return self.model.from_api_data(item, site)  # ty: ignore[unresolved-attribute]
+        return self.model.from_api_data(item, site)  # ty: ignore[missing-attribute]
 
     def _fetch_many_by_pk(self, pks, site_id) -> list["VirtualModel"]:
         sites = self._scoped_sites(site_id)
@@ -141,7 +139,7 @@ class SharepointBaseQuerySet(Queryish):
 
         for resource in resources:
             site = match_site(sites, resource.get("webUrl"))
-            yield self.model.from_api_data(resource, site)  # ty: ignore[unresolved-attribute]
+            yield self.model.from_api_data(resource, site)  # ty: ignore[missing-attribute]
 
     def run_count(self) -> int:
         pks, q, site_id = self._parse_filters()

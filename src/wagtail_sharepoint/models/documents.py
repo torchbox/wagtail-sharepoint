@@ -14,11 +14,7 @@ if TYPE_CHECKING:
 __all__ = ["SharepointDocument"]
 
 
-class SharepointDocumentQuerySet(SharepointBaseQuerySet):
-    model: "SharepointDocument | None" = (
-        None  # note; VirtualObject sets this via VirtualModelMetaclass
-    )
-
+class SharepointDocumentQuerySet(SharepointBaseQuerySet["SharepointDocument"]):
     def fetch_api_response(
         self, query_string: str, offset: int, size: int
     ) -> tuple[list[dict[str, Any]], int, bool]:
