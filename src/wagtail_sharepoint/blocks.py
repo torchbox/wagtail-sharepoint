@@ -10,6 +10,8 @@ __all__ = ["SharepointDocumentChooserBlock", "SharepointPageChooserBlock"]
 
 
 class VirtualPkField:
+    is_relation = False
+
     def to_python(self, value: str) -> str:
         return value
 
