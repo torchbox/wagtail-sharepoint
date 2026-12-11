@@ -42,7 +42,7 @@ testing = [
     "dj-database-url>=3.0,<4",
     "coverage>=7.10,<8.0",
     "responses==0.26.3",
-    "ty==0.0.84",
+    "ty==1.2.0",
 ]
 
 [project.urls]

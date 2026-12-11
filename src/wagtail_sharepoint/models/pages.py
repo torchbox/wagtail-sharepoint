@@ -14,9 +14,7 @@ if TYPE_CHECKING:
 __all__ = ["SharepointPage"]
 
 
-class SharepointPageQuerySet(SharepointBaseQuerySet):
-    model: "SharepointPage"
-
+class SharepointPageQuerySet(SharepointBaseQuerySet["SharepointPage"]):
     def fetch_api_response(
         self, query_string: str, offset: int, size: int
     ) -> tuple[list[dict[str, Any]], int, bool]:
