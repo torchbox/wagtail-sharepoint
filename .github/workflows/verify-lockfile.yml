@@ -20,8 +20,6 @@ jobs:
   verify:
     name: Verify actions lockfile
     runs-on: ubuntu-slim
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
